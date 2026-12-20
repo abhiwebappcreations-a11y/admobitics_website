@@ -25,7 +25,7 @@ export default function PrivacyPage() {
         <section className="space-y-3 text-sm leading-relaxed">
           <h2 className="text-lg font-bold text-[#111318]">1. Introduction</h2>
           <p>
-            Admobitics Digital Media Private Limited ("Admobitics", "we", "us", or "our") respects your privacy. This Privacy Policy outlines our procedures concerning the collection, storage, use, and protection of information submitted through our website.
+            Admobitics Digital Media Private Limited (&ldquo;Admobitics&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) respects your privacy. This Privacy Policy outlines our procedures concerning the collection, storage, use, and protection of information submitted through our website.
           </p>
         </section>
 
