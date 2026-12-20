@@ -4,110 +4,173 @@
   :root {
     --brand-bg: #FAFAF9;
     --brand-surface: #FFFFFF;
-    --brand-slate-dark: #0F172A;
-    --brand-slate-body: #334155;
-    --brand-slate-muted: #64748B;
+    --brand-surface-alt: #F3F2EE;
+    --brand-obsidian: #0E1015;
+    --brand-obsidian-elevated: #151821;
+    --brand-text: #111318;
+    --brand-text-body: #3E434D;
+    --brand-text-muted: #686E78;
     --brand-gold: #C59A4E;
-    --brand-gold-dark: #A87E34;
-    --brand-gold-light: #F7EFE1;
+    --brand-gold-light: #E2C58A;
+    --brand-gold-dark: #9B742E;
+    --brand-gold-soft: #F7EFE1;
     --brand-gold-border: rgba(197, 154, 78, 0.28);
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
     background-color: var(--brand-bg);
-    color: var(--brand-slate-dark);
+    color: var(--brand-text);
     font-family: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-behavior: smooth;
     overflow-x: hidden;
   }
 
-  /* Form Controls Global High-Contrast Typography */
   input,
   textarea,
   select {
-    color: #0F172A !important;
+    color: #111318;
   }
 
   input::placeholder,
   textarea::placeholder {
-    color: #64748B !important;
+    color: #7A808A;
     opacity: 1;
   }
 
   select option {
-    color: #0F172A !important;
-    background-color: #FFFFFF !important;
+    color: #111318;
+    background-color: #FFFFFF;
+  }
+
+  ::selection {
+    background-color: rgba(197, 154, 78, 0.28);
+    color: #111318;
   }
 }
 
-/* Subtle Architectural Grid Pattern (Apple-Style) */
-.bg-grid-subtle {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+/* Subtle Architectural Grid Pattern */
+.bg-grid-light {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(17, 19, 24, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 19, 24, 0.032) 1px, transparent 1px);
 }
 
-/* Pristine Surface Cards */
-.card-clean {
+.bg-grid-dark {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+/* Executive Surface Card */
+.card-corporate {
   background: #FFFFFF;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.02), 0 1px 2px -1px rgba(0, 0, 0, 0.02);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.card-clean:hover {
-  border-color: rgba(197, 154, 78, 0.45);
-  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(197, 154, 78, 0.15);
-  transform: translateY(-2px);
+  border: 1px solid rgba(17, 19, 24, 0.08);
+  box-shadow: 0 2px 10px -4px rgba(17, 19, 24, 0.04);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.28s ease,
+              box-shadow 0.28s ease;
 }
 
-/* Champagne Gold Primary Action Button */
-.btn-gold-solid {
-  background: #C59A4E;
-  color: #FFFFFF;
-  font-weight: 700;
-  box-shadow: 0 4px 14px 0 rgba(197, 154, 78, 0.35);
-  transition: all 0.2s ease;
+.card-corporate:hover {
+  border-color: rgba(197, 154, 78, 0.45);
+  box-shadow: 0 18px 40px -18px rgba(17, 19, 24, 0.12), 0 0 0 1px rgba(197, 154, 78, 0.12);
+  transform: translateY(-3px);
 }
-.btn-gold-solid:hover {
-  background: #A87E34;
-  box-shadow: 0 6px 20px 0 rgba(197, 154, 78, 0.45);
+
+.card-obsidian {
+  background: #151821;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.28s ease,
+              box-shadow 0.28s ease;
+}
+
+.card-obsidian:hover {
+  border-color: rgba(197, 154, 78, 0.45);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.5);
+  transform: translateY(-3px);
+}
+
+/* Primary Brand Gold Button */
+.btn-gold {
+  background: #C59A4E;
+  color: #0E1015;
+  font-weight: 700;
+  box-shadow: 0 8px 22px -8px rgba(197, 154, 78, 0.55);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-gold:hover {
+  background: #B0863B;
+  color: #FFFFFF;
+  box-shadow: 0 12px 28px -10px rgba(197, 154, 78, 0.65);
   transform: translateY(-1px);
 }
 
-/* Dark Contrast Secondary Button */
-.btn-dark {
-  background: #0F172A;
+/* Obsidian Corporate Button */
+.btn-obsidian {
+  background: #0E1015;
   color: #FFFFFF;
   font-weight: 600;
-  box-shadow: 0 4px 12px 0 rgba(15, 23, 42, 0.15);
-  transition: all 0.2s ease;
+  box-shadow: 0 8px 22px -10px rgba(14, 16, 21, 0.4);
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
-.btn-dark:hover {
-  background: #1E293B;
+
+.btn-obsidian:hover {
+  background: #1E222E;
+  transform: translateY(-1px);
+}
+
+/* Refined Outline Button */
+.btn-outline-gold {
+  background: transparent;
+  color: #111318;
+  border: 1px solid rgba(17, 19, 24, 0.18);
+  font-weight: 600;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-outline-gold:hover {
+  border-color: #C59A4E;
+  background: #F7EFE1;
+  color: #8C6626;
   transform: translateY(-1px);
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
   background: #FAFAF9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #D4CFC5;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #C59A4E;
 }
 
+/* Subtle Perspective Utility */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
 .touch-press {
   transition: transform 0.15s ease, opacity 0.15s ease;
 }
 .touch-press:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }

@@ -11,10 +11,10 @@ export default function CookiesPage() {
     <div className="bg-white py-16 sm:py-24">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-slate-700">
         <div>
-          <span className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#9B742E]">
             Transparency
           </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#13263D] tracking-tight mt-1">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#111318] tracking-tight mt-1">
             Cookie & Analytics Notice
           </h1>
           <p className="text-xs text-slate-500 mt-2">
@@ -23,14 +23,14 @@ export default function CookiesPage() {
         </div>
 
         <section className="space-y-3 text-sm leading-relaxed">
-          <h2 className="text-lg font-bold text-[#13263D]">1. What are Cookies?</h2>
+          <h2 className="text-lg font-bold text-[#111318]">1. What are Cookies?</h2>
           <p>
             Cookies are small text files placed on your device by your browser to assist with basic website functionality, navigation security, and performance metrics.
           </p>
         </section>
 
         <section className="space-y-3 text-sm leading-relaxed">
-          <h2 className="text-lg font-bold text-[#13263D]">2. How We Use Cookies</h2>
+          <h2 className="text-lg font-bold text-[#111318]">2. How We Use Cookies</h2>
           <p>
             Admobitics utilizes minimal, privacy-conscious cookies strictly for:
           </p>
@@ -44,7 +44,7 @@ export default function CookiesPage() {
         </section>
 
         <section className="space-y-3 text-sm leading-relaxed">
-          <h2 className="text-lg font-bold text-[#13263D]">3. Managing Preferences</h2>
+          <h2 className="text-lg font-bold text-[#111318]">3. Managing Preferences</h2>
           <p>
             You can configure your browser settings to reject or delete cookies at any time. Essential security cookies necessary for form submission cannot be disabled without affecting site security.
           </p>

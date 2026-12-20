@@ -11,10 +11,10 @@ export default function PrivacyPage() {
     <div className="bg-white py-16 sm:py-24">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-slate-700">
         <div>
-          <span className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#9B742E]">
             Legal Disclosures
           </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#13263D] tracking-tight mt-1">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#111318] tracking-tight mt-1">
             Privacy Policy
           </h1>
           <p className="text-xs text-slate-500 mt-2">
@@ -23,14 +23,14 @@ export default function PrivacyPage() {
         </div>
 
         <section className="space-y-3 text-sm leading-relaxed">
-          <h2 className="text-lg font-bold text-[#13263D]">1. Introduction</h2>
+          <h2 className="text-lg font-bold text-[#111318]">1. Introduction</h2>
           <p>
             Admobitics Digital Media Private Limited ("Admobitics", "we", "us", or "our") respects your privacy. This Privacy Policy outlines our procedures concerning the collection, storage, use, and protection of information submitted through our website.
           </p>
         </section>
 
         <section className="space-y-3 text-sm leading-relaxed">
-          <h2 className="text-lg font-bold text-[#13263D]">2. Information We Collect</h2>
+          <h2 className="text-lg font-bold text-[#111318]">2. Information We Collect</h2>
           <p>
             We collect information when you willingly submit an enquiry form, apply as a driver partner, or communicate with us directly:
           </p>
@@ -42,7 +42,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-3 text-sm leading-relaxed">
-          <h2 className="text-lg font-bold text-[#13263D]">3. Purpose of Processing</h2>
+          <h2 className="text-lg font-bold text-[#111318]">3. Purpose of Processing</h2>
           <p>
             The collected information is utilized solely to:
           </p>
@@ -57,14 +57,14 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-3 text-sm leading-relaxed">
-          <h2 className="text-lg font-bold text-[#13263D]">4. Data Retention & Security</h2>
+          <h2 className="text-lg font-bold text-[#111318]">4. Data Retention & Security</h2>
           <p>
             We implement administrative, technical, and physical safeguards designed to protect submitted information against unauthorized access, destruction, or disclosure. Commercial enquiry data is retained for the duration of the commercial relationship or as mandated by statutory compliance requirements in India.
           </p>
         </section>
 
         <section className="space-y-3 text-sm leading-relaxed">
-          <h2 className="text-lg font-bold text-[#13263D]">5. Contact Us Regarding Your Data</h2>
+          <h2 className="text-lg font-bold text-[#111318]">5. Contact Us Regarding Your Data</h2>
           <p>
             For any questions, data modification requests, or privacy concerns, please contact our data officer at:
           </p>

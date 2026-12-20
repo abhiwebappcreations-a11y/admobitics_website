@@ -13,20 +13,16 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://admobitics.vercel.app");
+const siteUrl = siteConfig.url;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "In-Auto Digital Screen Advertising in Hyderabad | Admobitics",
+    default: "Admobitics | Digital Advertising Company in Hyderabad",
     template: `%s | Admobitics Digital Media`,
   },
   description:
-    "Hyderabad's premier in-auto digital advertising network. Showcase your brand on 16:9 Full HD passenger-facing screens across Hitec City, Madhapur, Gachibowli & transit corridors from ₹49/auto/day.",
+    "Admobitics Digital Media Private Limited is redefining outdoor advertising through mobility-based digital media solutions. Ads That Move. Brands That Grow.",
   applicationName: "Admobitics",
   authors: [
     {
@@ -36,24 +32,16 @@ export const metadata: Metadata = {
   ],
   generator: "Next.js",
   keywords: [
-    "in-auto advertising hyderabad",
+    "Digital Advertising Company in Hyderabad",
+    "Auto Advertising in India",
+    "Outdoor Digital Advertising",
+    "Mobility-Based Advertising",
+    "Digital Advertising Network",
+    "in-auto digital screens hyderabad",
     "auto rickshaw advertising hyderabad",
-    "transit DOOH advertising hyderabad",
-    "digital auto screen ads hyderabad",
     "admobitics",
     "admobitics digital media",
-    "auto advertising rates hyderabad",
-    "passenger screen advertising hyderabad",
-    "auto rickshaw branding hyderabad",
-    "digital OOH screens hyderabad",
-    "mobility advertising telangana",
-    "hitec city auto ads",
-    "madhapur transit advertising",
-    "gachibowli outdoor advertising",
-    "jubilee hills DOOH screens",
-    "cab and auto advertising network hyderabad",
-    "hyderabad transit media",
-    "auto screen video ads",
+    "transit DOOH advertising india",
   ],
   referrer: "origin-when-cross-origin",
   creator: "Admobitics Digital Media Private Limited",
@@ -67,9 +55,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "In-Auto Digital Screen Advertising in Hyderabad | Admobitics",
+    title: "Admobitics — Ads That Move. Brands That Grow.",
     description:
-      "Promote your business on passenger-facing 16:9 Full HD screens inside Hyderabad autos. Verified pilot network starting at ₹49/auto/day. Formula-based transparent pricing.",
+      "Redefining outdoor advertising through innovative mobility-based digital media solutions across Hyderabad and India.",
     url: siteUrl,
     siteName: "Admobitics Digital Media Private Limited",
     locale: "en_IN",
@@ -79,15 +67,15 @@ export const metadata: Metadata = {
         url: "/admobitics-logo.jpg",
         width: 1200,
         height: 630,
-        alt: "Admobitics Digital Media - In-Auto Digital Screens Hyderabad",
+        alt: "Admobitics Digital Media Private Limited",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "In-Auto Digital Screen Advertising in Hyderabad | Admobitics",
+    title: "Admobitics — Ads That Move. Brands That Grow.",
     description:
-      "Modern in-auto digital screen advertising across Hyderabad's highest density corridors from ₹49/auto/day.",
+      "Next-generation mobility-based digital advertising network redefining outdoor media.",
     images: ["/admobitics-logo.jpg"],
   },
   robots: {
@@ -101,7 +89,7 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  category: "Advertising & Marketing",
+  category: "Advertising & Marketing Technology",
   icons: {
     icon: [
       { url: "/icon.png", sizes: "32x32", type: "image/png" },
@@ -117,7 +105,7 @@ export const metadata: Metadata = {
     "geo.region": "IN-TG",
     "geo.placename": "Hyderabad",
     "geo.position": "17.3850;78.4867",
-    "ICBM": "17.3850, 78.4867",
+    ICBM: "17.3850, 78.4867",
   },
 };
 
@@ -133,12 +121,12 @@ export default function RootLayout({
         "@type": "AdvertisingAgency",
         "@id": `${siteUrl}/#organization`,
         name: "Admobitics Digital Media Private Limited",
-        alternateName: ["Admobitics", "Admobitics Media", "Admobitics Hyderabad"],
+        alternateName: ["Admobitics", "Admobitics Digital Media"],
         url: siteUrl,
         logo: `${siteUrl}/admobitics-logo.jpg`,
         image: `${siteUrl}/admobitics-logo.jpg`,
         description:
-          "Hyderabad's premier in-auto digital advertising network connecting businesses with daily commuters via 16:9 Full HD passenger-facing screens.",
+          "Redefining outdoor advertising through innovative mobility-based digital media solutions. Digital Advertising Company in Hyderabad building the future of auto advertising in India.",
         telephone: "+91-7659888483",
         email: "admobitics@gmail.com",
         address: {
@@ -149,14 +137,20 @@ export default function RootLayout({
         },
         geo: {
           "@type": "GeoCoordinates",
-          latitude: 17.3850,
+          latitude: 17.385,
           longitude: 78.4867,
         },
-        priceRange: "₹49 - ₹199 per auto/day",
         openingHoursSpecification: [
           {
             "@type": "OpeningHoursSpecification",
-            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            dayOfWeek: [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+            ],
             opens: "09:30",
             closes: "18:30",
           },
@@ -181,42 +175,16 @@ export default function RootLayout({
         areaServed: [
           { "@type": "City", name: "Hyderabad" },
           { "@type": "State", name: "Telangana" },
+          { "@type": "Country", name: "India" },
         ],
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: "In-Auto Advertising Plans",
-          itemListElement: [
-            {
-              "@type": "Offer",
-              itemOffered: {
-                "@type": "Service",
-                name: "Standard Tier Campaign (30+ Days)",
-                description: "16:9 Full HD passenger screen digital advertising inside Hyderabad commercial autos.",
-              },
-              price: "49",
-              priceCurrency: "INR",
-              unitText: "DAY",
-            },
-            {
-              "@type": "Offer",
-              itemOffered: {
-                "@type": "Service",
-                name: "Custom Tier Campaign (10-29 Days)",
-                description: "Mid-duration corridor advertising campaign on in-auto digital screens.",
-              },
-              price: "69",
-              priceCurrency: "INR",
-              unitText: "DAY",
-            },
-          ],
-        },
       },
       {
         "@type": "WebSite",
         "@id": `${siteUrl}/#website`,
         url: siteUrl,
-        name: "Admobitics",
-        description: "In-Auto Digital Screen Advertising in Hyderabad",
+        name: "Admobitics Digital Media Private Limited",
+        description:
+          "Mobility-Based Digital Advertising Network — Ads That Move. Brands That Grow.",
         publisher: {
           "@id": `${siteUrl}/#organization`,
         },
@@ -236,7 +204,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="flex flex-col min-h-screen bg-[#FAFAF9] text-[#0F172A] font-sans antialiased selection:bg-[#0D9488]/30 selection:text-teal-900">
+      <body className="flex flex-col min-h-screen bg-[#FAFAF9] text-[#111318] font-sans antialiased">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

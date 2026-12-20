@@ -1,57 +1,56 @@
 import React from "react";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
-import { MapPin, Mail, Phone, ShieldCheck, ArrowUpRight } from "lucide-react";
+import { MapPin, Mail, Phone, ArrowUpRight, ShieldCheck } from "lucide-react";
 
 export function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer className="bg-[#0F172A] text-slate-400 border-t border-slate-800 pt-20 pb-14">
+    <footer className="bg-[#0E1015] text-neutral-400 border-t border-white/10 pt-20 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8 pb-14 border-b border-slate-800">
-          
-          {/* Brand Info */}
-          <div className="lg:col-span-2 space-y-5">
-            <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-2xl overflow-hidden bg-white/10 p-0.5 border border-[#C59A4E]/30 shadow-md">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-white/10">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-5">
+            <Link href="/" className="inline-flex items-center gap-3.5">
+              <div className="w-12 h-12 rounded-xl overflow-hidden bg-[#FFFEFA] p-0.5 border border-[#C59A4E]/45">
                 <img
                   src="/admobitics-logo.jpg"
-                  alt="Admobitics Digital Media Private Limited"
-                  className="w-full h-full object-cover rounded-xl"
+                  alt="Admobitics Digital Media Private Limited official logo"
+                  className="w-full h-full object-contain rounded-lg"
                 />
               </div>
               <div>
-                <span className="font-extrabold text-xl tracking-tight text-white block">
+                <span className="font-extrabold text-lg tracking-tight text-white block leading-none">
                   ADMOBITICS
                 </span>
-                <span className="text-[10px] tracking-widest text-[#E0BA73] uppercase font-bold">
+                <span className="text-[10px] tracking-[0.16em] text-[#E2C58A] uppercase font-bold block mt-1">
                   Digital Media Private Limited
                 </span>
               </div>
-            </div>
+            </Link>
 
-            <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
-              Developing a mobility-based digital advertising network inside autos across Hyderabad. Connecting local brands and retail businesses with daily commuters through passenger-facing digital screens.
+            <p className="text-sm text-neutral-400 leading-relaxed max-w-sm">
+              Redefining outdoor advertising through innovative mobility-based digital media solutions. Ads That Move. Brands That Grow.
             </p>
 
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs text-[#E0BA73]">
-              <ShieldCheck className="w-4 h-4 text-[#C59A4E]" />
-              <span>Active Pilot Fleet: 10 Screens • Hyderabad, Telangana</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-[#C59A4E]/30 text-xs text-[#E2C58A]">
+              <ShieldCheck className="w-4 h-4 text-[#C59A4E] shrink-0" />
+              <span>Official Mobility Digital Media Network · India</span>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="space-y-4">
-            <p className="text-xs font-bold text-white uppercase tracking-wider">
-              Navigation
+          {/* Navigation */}
+          <div className="lg:col-span-2 space-y-4">
+            <p className="text-xs font-bold text-white uppercase tracking-[0.14em]">
+              Company
             </p>
-            <ul className="space-y-2.5 text-xs">
+            <ul className="space-y-2.5 text-sm">
               {siteConfig.navigation.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="hover:text-white transition-colors"
+                    className="hover:text-[#E2C58A] transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -60,49 +59,39 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Business & Commercial */}
-          <div className="space-y-4">
-            <p className="text-xs font-bold text-white uppercase tracking-wider">
-              Commercial Plans
+          {/* Solutions */}
+          <div className="lg:col-span-3 space-y-4">
+            <p className="text-xs font-bold text-white uppercase tracking-[0.14em]">
+              Solutions
             </p>
-            <ul className="space-y-2.5 text-xs">
-              <li>
-                <Link href="/advertise#pricing" className="hover:text-white transition-colors">
-                  Standard 30-Day (₹49/day)
-                </Link>
-              </li>
-              <li>
-                <Link href="/advertise#pricing" className="hover:text-white transition-colors">
-                  Custom Mid-Term (₹69/day)
-                </Link>
-              </li>
-              <li>
-                <Link href="/advertise#pricing" className="hover:text-white transition-colors">
-                  Short-Term Flexi (₹99/day)
-                </Link>
-              </li>
-              <li>
-                <Link href="/advertise#specs" className="hover:text-white transition-colors">
-                  Creative Specifications
-                </Link>
-              </li>
-              <li>
-                <Link href="/partner" className="hover:text-white transition-colors">
-                  Driver Partnerships
-                </Link>
-              </li>
+            <ul className="space-y-2.5 text-sm">
+              {siteConfig.solutions.map((sol) => (
+                <li key={sol.id}>
+                  <Link
+                    href="/solutions"
+                    className="hover:text-[#E2C58A] transition-colors inline-flex items-center gap-2"
+                  >
+                    <span>{sol.shortTitle}</span>
+                    {!sol.isActive && (
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-white/5 text-neutral-500 border border-white/10">
+                        Roadmap
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Contact Details */}
-          <div className="space-y-4">
-            <p className="text-xs font-bold text-white uppercase tracking-wider">
-              Founders & Office
+          {/* Contact */}
+          <div className="lg:col-span-3 space-y-4">
+            <p className="text-xs font-bold text-white uppercase tracking-[0.14em]">
+              Connect
             </p>
-            <div className="space-y-3 text-xs">
+            <div className="space-y-3 text-sm">
               <p className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#C59A4E] shrink-0 mt-0.5" />
-                <span>Hyderabad, Telangana, India</span>
+                <span>{siteConfig.contact.registeredAddress}</span>
               </p>
               <p className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#C59A4E] shrink-0" />
@@ -116,7 +105,7 @@ export function Footer() {
               <p className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#C59A4E] shrink-0" />
                 <a
-                  href={`tel:${siteConfig.contact.whatsappRaw}`}
+                  href={`tel:+${siteConfig.contact.whatsappRaw}`}
                   className="hover:text-white transition-colors"
                 >
                   {siteConfig.contact.phone}
@@ -124,29 +113,28 @@ export function Footer() {
               </p>
               <div className="pt-2">
                 <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E0BA73] hover:underline transition-colors"
+                  href="/advertise"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E2C58A] hover:underline"
                 >
-                  View Founder Phone Lines
+                  <span>Advertise With Us</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>
           </div>
-
         </div>
 
-        {/* Legal & Copyright Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        {/* Bottom Legal Bar */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
           <p>
             © {currentYear} {siteConfig.name}. All rights reserved.
           </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             {siteConfig.legalLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="hover:text-slate-300 transition-colors"
+                className="hover:text-neutral-200 transition-colors"
               >
                 {item.label}
               </Link>

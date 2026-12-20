@@ -1,25 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Admobitics | Hyderabad Head Office & Director Lines",
+  title: "Contact Us",
   description:
-    "Get in touch with Admobitics Digital Media Private Limited in Hyderabad. Reach founders Thrishanth Yadav, Vivek Gudala, and Madhan Akula directly for campaign bookings, driver partnerships, and agency collaboration.",
-  keywords: [
-    "contact admobitics",
-    "admobitics phone number",
-    "admobitics hyderabad office",
-    "auto advertising enquiry hyderabad",
-    "thrishanth yadav admobitics",
-    "vivek gudala admobitics",
-    "madhan akula admobitics",
-  ],
-  alternates: {
-    canonical: "/contact",
-  },
+    "Contact Admobitics Digital Media Private Limited for advertising enquiries, partnerships, and general support in Hyderabad, Telangana.",
+  alternates: { canonical: "/contact" },
   openGraph: {
-    title: "Contact Admobitics Digital Media | Hyderabad Office & Director Lines",
+    title: "Contact Admobitics Digital Media Private Limited",
     description:
-      "Reach our leadership team directly for campaign bookings, driver partnerships, or agency collaboration in Hyderabad.",
+      "Connect with our leadership team via email, phone, or WhatsApp.",
     url: "/contact",
     type: "website",
   },

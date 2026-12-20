@@ -4,20 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
-import {
-  Menu,
-  X,
-  ArrowRight,
-  PhoneCall,
-  Home,
-  Info,
-  Megaphone,
-  Workflow,
-  Network,
-  Users,
-  Mail,
-  Car,
-} from "lucide-react";
+import { Menu, X, ArrowRight, PhoneCall } from "lucide-react";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -25,116 +12,87 @@ export function Header() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 15);
-    };
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navItems = [
-    { label: "Home", href: "/", icon: Home },
-    { label: "About", href: "/about", icon: Info },
-    { label: "Advertise", href: "/advertise", icon: Megaphone },
-    { label: "How It Works", href: "/how-it-works", icon: Workflow },
-    { label: "Network", href: "/network", icon: Network },
-    { label: "Partner", href: "/partner", icon: Users },
-    { label: "Contact", href: "/contact", icon: Mail },
-  ];
-
   return (
     <>
-      {/* 1. Top Mini Corporate Status Bar */}
-      <div className="bg-[#0F172A] text-slate-300 py-1.5 px-4 text-[11px] hidden md:block">
+      {/* Subtle Top Corporate Bar */}
+      <div className="bg-[#0E1015] text-neutral-300 py-1.5 px-4 text-[11px] hidden lg:block border-b border-white/5">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C59A4E] opacity-75" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C59A4E] opacity-70" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C59A4E]" />
             </span>
-            <span className="text-slate-200 font-medium tracking-wide">
-              10 In-Auto Passenger Screens Live Across Hyderabad
+            <span className="text-neutral-200 tracking-wide font-medium">
+              Mobility-Based Digital Media Network · Hyderabad, India
             </span>
           </div>
           <div className="flex items-center gap-5">
             <a
-              href="tel:+917659888483"
-              className="hover:text-[#E0BA73] flex items-center gap-1.5 transition-colors font-mono text-[11px]"
+              href={`mailto:${siteConfig.contact.email}`}
+              className="hover:text-[#E2C58A] transition-colors"
+            >
+              {siteConfig.contact.email}
+            </a>
+            <span className="text-neutral-700">|</span>
+            <a
+              href={`tel:+${siteConfig.contact.whatsappRaw}`}
+              className="hover:text-[#E2C58A] flex items-center gap-1.5 transition-colors font-medium"
             >
               <PhoneCall className="w-3 h-3 text-[#C59A4E]" />
-              <span>+91 76598 88483</span>
+              <span>{siteConfig.contact.phone}</span>
             </a>
-            <span className="text-slate-600">|</span>
-            <span className="text-slate-400">Hyderabad, Telangana</span>
           </div>
         </div>
       </div>
 
-      {/* 2. Main Executive Header */}
+      {/* Main Executive Header */}
       <header
         className={`sticky top-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-white/95 backdrop-blur-md shadow-md shadow-slate-900/5 border-b border-slate-200/80"
-            : "bg-white border-b border-slate-100"
+            ? "bg-white/95 backdrop-blur-md shadow-[0_6px_30px_-14px_rgba(17,19,24,0.18)] border-b border-neutral-200/80"
+            : "bg-white border-b border-neutral-200/60"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
-            
-            {/* Client Official Logo - Perfectly Blended on White */}
-            <Link href="/" className="flex items-center gap-3.5 group">
-              <div className="relative w-12 h-12 rounded-2xl overflow-hidden bg-[#FAFAF9] p-0.5 border border-[#C59A4E]/30 shadow-sm group-hover:scale-105 group-hover:border-[#C59A4E] transition-all duration-300">
+          <div className="flex items-center justify-between h-[76px] gap-4">
+            {/* Official Company Logo */}
+            <Link href="/" className="flex items-center gap-3 shrink-0 group">
+              <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-[#FFFEFA] border border-[#C59A4E]/35 shadow-sm group-hover:border-[#C59A4E] transition-colors">
                 <img
                   src="/admobitics-logo.jpg"
-                  alt="Admobitics Digital Media Private Limited"
-                  className="w-full h-full object-cover rounded-xl"
+                  alt="Admobitics Digital Media Private Limited official logo"
+                  className="w-full h-full object-contain"
                 />
               </div>
-              <div className="flex flex-col">
-                <span className="font-extrabold text-lg sm:text-xl tracking-tight text-[#0F172A] flex items-center gap-1.5 font-sans">
+              <div className="flex flex-col leading-none">
+                <span className="font-extrabold text-[17px] tracking-tight text-[#111318] flex items-center gap-1.5">
                   ADMOBITICS
                   <span className="w-1.5 h-1.5 rounded-full bg-[#C59A4E]" />
                 </span>
-                <span className="text-[10px] tracking-widest text-[#A87E34] uppercase font-bold">
+                <span className="text-[9.5px] tracking-[0.18em] text-[#9B742E] uppercase font-bold mt-1">
                   Digital Media Pvt Ltd
                 </span>
               </div>
             </Link>
 
-            {/* Desktop Navigation Links */}
-            <nav className="hidden xl:flex items-center gap-1">
-              {navItems.map((item) => {
-                const Icon = item.icon;
-                const isActive = pathname === item.href;
+            {/* Desktop Navigation */}
+            <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-0.5">
+              {siteConfig.navigation.map((item) => {
+                const isActive =
+                  item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all ${
+                    className={`px-3 py-2 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-colors ${
                       isActive
-                        ? "text-[#0F172A] bg-[#F7EFE1] font-bold text-[#A87E34]"
-                        : "text-slate-600 hover:text-[#0F172A] hover:bg-slate-50"
-                    }`}
-                  >
-                    <Icon className={`w-3.5 h-3.5 ${isActive ? "text-[#C59A4E]" : "text-slate-400"}`} />
-                    <span>{item.label}</span>
-                  </Link>
-                );
-              })}
-            </nav>
-
-            {/* Compact Desktop Navigation for Medium Screens */}
-            <nav className="hidden lg:flex xl:hidden items-center gap-1">
-              {navItems.map((item) => {
-                const isActive = pathname === item.href;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`px-3 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all ${
-                      isActive
-                        ? "text-[#A87E34] bg-[#F7EFE1] font-bold"
-                        : "text-slate-600 hover:text-[#0F172A] hover:bg-slate-50"
+                        ? "text-[#9B742E] bg-[#F7EFE1]"
+                        : "text-[#3E434D] hover:text-[#111318] hover:bg-[#F3F2EE]"
                     }`}
                   >
                     {item.label}
@@ -143,76 +101,84 @@ export function Header() {
               })}
             </nav>
 
-            {/* Right Action CTAs */}
-            <div className="hidden lg:flex items-center gap-2.5">
-              <Link
-                href="/partner"
-                className="text-xs font-semibold px-4 py-2 text-slate-700 hover:text-[#0F172A] border border-slate-200 rounded-xl hover:bg-slate-50 transition-all touch-press flex items-center gap-1.5"
-              >
-                <Car className="w-3.5 h-3.5 text-[#C59A4E]" />
-                <span>Driver Partner</span>
-              </Link>
+            {/* Compact Desktop Navigation (lg to xl) */}
+            <nav aria-label="Main navigation" className="hidden lg:flex xl:hidden items-center gap-0.5">
+              {siteConfig.navigation.map((item) => {
+                const isActive =
+                  item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+                const shortLabel = item.label
+                  .replace("About Us", "About")
+                  .replace("Our Network", "Network")
+                  .replace("Contact Us", "Contact");
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`px-2.5 py-2 rounded-lg text-[12px] font-semibold whitespace-nowrap transition-colors ${
+                      isActive
+                        ? "text-[#9B742E] bg-[#F7EFE1]"
+                        : "text-[#3E434D] hover:text-[#111318] hover:bg-[#F3F2EE]"
+                    }`}
+                  >
+                    {shortLabel}
+                  </Link>
+                );
+              })}
+            </nav>
 
+            {/* Prominent Primary CTA */}
+            <div className="hidden lg:flex items-center shrink-0">
               <Link
-                href="/advertise#plan"
-                className="btn-gold-solid text-xs font-bold px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 touch-press"
+                href="/advertise"
+                className="btn-gold px-5 py-2.5 rounded-xl text-[13px] whitespace-nowrap inline-flex items-center gap-2 touch-press"
               >
-                <span>Plan Campaign</span>
+                <span>Advertise With Us</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
-            {/* Mobile Hamburger Button */}
+            {/* Mobile Hamburger */}
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="lg:hidden p-2.5 rounded-xl bg-[#F3F2EE] text-[#111318] hover:bg-[#E8E5DE] transition-colors"
               aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Dropdown Menu */}
+        {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = pathname === item.href;
+          <div className="lg:hidden bg-white border-t border-neutral-200 px-4 pt-3 pb-6 space-y-1 shadow-xl">
+            {siteConfig.navigation.map((item) => {
+              const isActive =
+                item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold ${
+                  className={`block px-4 py-3 rounded-xl text-sm font-semibold transition-colors ${
                     isActive
-                      ? "bg-[#F7EFE1] text-[#A87E34] font-bold"
-                      : "text-slate-700 hover:bg-slate-50"
+                      ? "bg-[#F7EFE1] text-[#9B742E]"
+                      : "text-[#3E434D] hover:bg-[#F3F2EE] hover:text-[#111318]"
                   }`}
                 >
-                  <Icon className="w-4 h-4 text-[#C59A4E]" />
-                  <span>{item.label}</span>
+                  {item.label}
                 </Link>
               );
             })}
-
-            <div className="pt-4 border-t border-slate-100 flex flex-col gap-2.5">
+            <div className="pt-4 mt-2 border-t border-neutral-100">
               <Link
-                href="/advertise#plan"
+                href="/advertise"
                 onClick={() => setMobileMenuOpen(false)}
-                className="btn-gold-solid w-full text-center text-sm font-bold py-3.5 rounded-xl shadow-md touch-press flex items-center justify-center gap-2"
+                className="btn-gold w-full py-3.5 rounded-xl text-sm inline-flex items-center justify-center gap-2 touch-press"
               >
-                Plan Your Campaign
+                <span>Advertise With Us</span>
                 <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/partner"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-center text-sm font-semibold py-3 border border-slate-200 text-slate-700 rounded-xl hover:bg-slate-50 touch-press flex items-center justify-center gap-2"
-              >
-                <Car className="w-4 h-4 text-[#C59A4E]" />
-                <span>Become a Driver Partner</span>
               </Link>
             </div>
           </div>

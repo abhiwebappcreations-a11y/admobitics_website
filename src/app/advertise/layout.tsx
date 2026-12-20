@@ -1,25 +1,21 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Book In-Auto Advertising in Hyderabad | Rates from ₹49/day",
+  title: "Advertise With Us",
   description:
-    "Advertise directly to captive commuters on 16:9 Full HD passenger-facing screens inside Hyderabad autos. Target Hitec City, Gachibowli, & Madhapur. Transparent rates starting at ₹49/auto/day.",
+    "Launch impactful mobility-based digital advertising campaigns with Admobitics Digital Media Private Limited. Submit an enquiry and our team will connect with you on WhatsApp.",
   keywords: [
-    "book auto advertising hyderabad",
-    "in-auto screen advertising rates",
-    "auto rickshaw digital advertising cost",
-    "transit DOOH advertising hyderabad",
-    "hitec city auto ads",
-    "madhapur transit media booking",
-    "admobitics advertising",
+    "Digital Advertising Company in Hyderabad",
+    "Auto Advertising in India",
+    "Outdoor Digital Advertising",
+    "Mobility-Based Advertising",
+    "in-auto digital screen ads",
   ],
-  alternates: {
-    canonical: "/advertise",
-  },
+  alternates: { canonical: "/advertise" },
   openGraph: {
-    title: "Book In-Auto Screen Advertising Campaigns | Admobitics Hyderabad",
+    title: "Advertise With Us | Admobitics Digital Media",
     description:
-      "Display your brand on 16:9 digital screens inside commercial autos across Hyderabad. Dual-slider calculator, formula pricing from ₹49/day.",
+      "Connect your brand with urban commuters through eye-level digital screens. Submit a campaign enquiry today.",
     url: "/advertise",
     type: "website",
   },
