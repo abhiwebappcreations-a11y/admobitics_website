@@ -21,10 +21,7 @@ export const siteConfig = {
   description:
     "Redefining outdoor advertising through innovative mobility-based digital media solutions. We connect brands with audiences through advertising experiences that move with the city.",
   url:
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "https://admobitics.vercel.app"),
+    process.env.NEXT_PUBLIC_SITE_URL || "https://admobitics.com",
   operatingStage: "pilot",
   operatingRegion: "Hyderabad, Telangana, India",
 
