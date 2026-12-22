@@ -151,7 +151,7 @@ export const siteConfig = {
     operatingHours: "Monday to Saturday, 9:30 AM – 6:30 PM IST",
     social: {
       linkedin: "",
-      instagram: "https://www.instagram.com/hinopt_official/",
+      instagram: "",
       youtube: "",
       x: "",
     },
