@@ -129,6 +129,9 @@ export default function RootLayout({
           "Redefining outdoor advertising through innovative mobility-based digital media solutions. Digital Advertising Company in Hyderabad building the future of auto advertising in India.",
         telephone: "+91-7659888483",
         email: "admobitics@gmail.com",
+        sameAs: [
+          siteConfig.contact.social.instagram,
+        ].filter(Boolean),
         address: {
           "@type": "PostalAddress",
           addressLocality: "Hyderabad",

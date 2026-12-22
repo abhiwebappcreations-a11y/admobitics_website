@@ -140,6 +140,38 @@ export default function ContactPage() {
                     </p>
                   </div>
                 </div>
+
+                {siteConfig.contact.social.instagram && (
+                  <div className="flex items-start gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-[#F7EFE1] text-[#9B742E] flex items-center justify-center shrink-0">
+                      <svg
+                        className="w-4 h-4"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-[#111318]">Instagram</p>
+                      <a
+                        href={siteConfig.contact.social.instagram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-[#9B742E] hover:underline font-semibold"
+                      >
+                        @hinopt_official
+                      </a>
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className="pt-4 border-t border-neutral-100">
